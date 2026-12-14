@@ -1,0 +1,20 @@
+# Build summary (lab/build.sh), clean Debian 13 rootfs, extracted lines only
+# base image: debian:trixie-slim amd64 manifest sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
+2026-12-14T15:20:05Z
+openssl-3.5.10.tar.gz: OK
+gpg: Signature made Wed Dec  9 13:28:09 2026 UTC
+gpg:                using RSA key 43387825DDB1BB97EC36BA5D007C8D7C15D87369
+gpg: Good signature from "Roman Arutyunyan <r.arutyunyan@f5.com>" [unknown]
+gpg: WARNING: The key's User ID is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 4338 7825 DDB1 BB97 EC36  BA5D 007C 8D7C 15D8 7369
+ac9d2bdee6da1f98e12eedf25775048dab2ca2253a4979f54f0402eaaf414039  nginx-1.30.9.tar.gz
+--- build done ---
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+nginx version: nginx/1.30.9
+built by gcc 14.2.0 (Debian 14.2.0-19) 
+built with OpenSSL 3.5.10 1 Dec 2026
+TLS SNI support enabled
+configure arguments: --prefix=/opt/nginx-1.30.9 --sbin-path=/opt/nginx-1.30.9/sbin/nginx --conf-path=/etc/nginx/nginx.conf --pid-path=/run/nginx.pid --error-log-path=/var/log/nginx/error.log --http-log-path=/var/log/nginx/access.log --with-http_ssl_module --with-http_v2_module --with-cc-opt=-I/opt/openssl-3.5.10/include --with-ld-opt='-L/opt/openssl-3.5.10/lib -Wl,-rpath,/opt/openssl-3.5.10/lib'
+EXIT=0
+TESTEXIT=0

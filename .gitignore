@@ -1,0 +1,7 @@
+# never commit key material or lab leftovers
+*.key
+*.pem
+*.crt
+*.csr
+*.srl
+.DS_Store

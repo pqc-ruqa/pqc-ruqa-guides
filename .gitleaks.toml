@@ -1,0 +1,6 @@
+# Gitleaks configuration for pqc-ruqa/pqc-ruqa-guides
+# Default rules only, no allowlists. The repository must never contain keys or secrets.
+title = "pqc-ruqa-guides"
+
+[extend]
+useDefault = true

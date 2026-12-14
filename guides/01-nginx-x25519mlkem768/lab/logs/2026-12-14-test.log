@@ -1,0 +1,113 @@
+=== lab date: 2026-12-14T15:21:31Z ===
+=== versions ===
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+nginx version: nginx/1.30.9
+built by gcc 14.2.0 (Debian 14.2.0-19) 
+built with OpenSSL 3.5.10 1 Dec 2026
+TLS SNI support enabled
+configure arguments: --prefix=/opt/nginx-1.30.9 --sbin-path=/opt/nginx-1.30.9/sbin/nginx --conf-path=/etc/nginx/nginx.conf --pid-path=/run/nginx.pid --error-log-path=/var/log/nginx/error.log --http-log-path=/var/log/nginx/access.log --with-http_ssl_module --with-http_v2_module --with-cc-opt=-I/opt/openssl-3.5.10/include --with-ld-opt='-L/opt/openssl-3.5.10/lib -Wl,-rpath,/opt/openssl-3.5.10/lib'
+=== nginx -t ===
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+PASS: nginx -t
+
+=== 1. hybrid group requested, TLS 1.3 ===
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+Verification: OK
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+PASS: hybrid negotiated
+PASS: TLS 1.3
+PASS: chain verifies (lab root)
+
+=== 2. classical group only (negative test) ===
+Peer Temp Key: X25519, 253 bits
+Verification: OK
+PASS: fallback to X25519
+
+=== 3. client default groups (no -groups) ===
+Negotiated TLS1.3 group: X25519MLKEM768
+PASS: default client offers hybrid
+
+=== 4. TLS 1.2 (no hybrid in TLS 1.2) ===
+New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384
+Protocol: TLSv1.2
+    Protocol  : TLSv1.2
+PASS: TLS 1.2 works
+PASS: no hybrid in TLS 1.2
+
+=== 5. client offers only P-256 ===
+Peer Temp Key: ECDH, prime256v1, 256 bits
+Verification: OK
+PASS: P-256 accepted
+
+=== 6. client offers only a group the server list does not contain (secp384r1) ===
+C0D0EDCD887F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40
+no peer certificate available
+Negotiated TLS1.3 group: <NULL>
+(informational, no PASS/FAIL)
+
+=== 7. server without ssl_ecdh_curve (port 8443), default client ===
+Negotiated TLS1.3 group: X25519MLKEM768
+(informational: OpenSSL default list)
+
+=== 8. chain check: s_client -showcerts ===
+Certificate chain
+ 0 s:CN=example.com
+   i:O=Example Lab, CN=Example Lab Issuing CA
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 14 15:21:31 2026 GMT; NotAfter: Jan 13 15:21:31 2027 GMT
+ 1 s:O=Example Lab, CN=Example Lab Issuing CA
+   i:O=Example Lab, CN=Example Lab Root CA
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 14 15:21:31 2026 GMT; NotAfter: Jan 13 15:21:31 2027 GMT
+Verification: OK
+Verify return code: 0 (ok)
+    Verify return code: 0 (ok)
+    Verify return code: 0 (ok)
+certificates sent by server: 2
+PASS: server sent leaf + intermediate
+--- split into files and inspect each ---
+# c1.pem
+subject=CN=example.com
+issuer=O=Example Lab, CN=Example Lab Issuing CA
+notBefore=Dec 14 15:21:31 2026 GMT
+notAfter=Jan 13 15:21:31 2027 GMT
+X509v3 Basic Constraints: 
+    CA:FALSE
+            Public Key Algorithm: id-ecPublicKey
+        Signature Algorithm: ecdsa-with-SHA256
+    Signature Algorithm: ecdsa-with-SHA256
+# c2.pem
+subject=O=Example Lab, CN=Example Lab Issuing CA
+issuer=O=Example Lab, CN=Example Lab Root CA
+notBefore=Dec 14 15:21:31 2026 GMT
+notAfter=Jan 13 15:21:31 2027 GMT
+X509v3 Basic Constraints: critical
+    CA:TRUE, pathlen:0
+            Public Key Algorithm: id-ecPublicKey
+        Signature Algorithm: ecdsa-with-SHA256
+    Signature Algorithm: ecdsa-with-SHA256
+--- openssl verify -show_chain ---
+c1.pem: OK
+Chain:
+depth=0: CN=example.com (untrusted)
+depth=1: O=Example Lab, CN=Example Lab Issuing CA (untrusted)
+depth=2: O=Example Lab, CN=Example Lab Root CA
+PASS: openssl verify
+--- chain without the intermediate (negative test) ---
+CN=example.com
+error 20 at 0 depth lookup: unable to get local issuer certificate
+error c1.pem: verification failed
+(informational: a server that omits the intermediate fails this way)
+
+=== 9. curl ===
+curl 8.14.1 (x86_64-pc-linux-gnu) libcurl/8.14.1 OpenSSL/3.5.10 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.64.0 nghttp3/1.8.0 librtmp/2.3 OpenLDAP/2.6.10
+Release-Date: 2025-06-04, security patched: 8.14.1-2+deb13u7
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ecPublicKey
+< HTTP/2 200 
+PASS: curl hybrid
+
+=== result: ALL PASS ===
