@@ -94,6 +94,43 @@ curl -V | head -2
 CO=$(curl -sv --curves X25519MLKEM768 --cacert /etc/nginx/tls/root.pem https://example.com/ -o /dev/null 2>&1); echo "$CO" | grep -iE "SSL connection|HTTP/2 200|curl: \\("
 check "curl hybrid" "X25519MLKEM768" "$CO"
 
+grp() { # print the negotiated group as one line
+  local l
+  l=$(grep -E "Negotiated TLS1.3 group: |Peer Temp Key: " <<<"$1" | head -1 | sed 's/^ *//')
+  echo "${l:-<no group line>}"
+}
+echo; echo "=== 10. order of groups (P2): which side decides the group in TLS 1.3 ==="
+for HP in example.com:443 example.com:9444 example.com:9446 example.com:9445; do
+  HOSTPORT=$HP
+  case $HP in
+    example.com:443)  echo "--- port 443: ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1 (default ssl_prefer_server_ciphers = off)";;
+    example.com:9444) echo "--- port 9444: ssl_ecdh_curve prime256v1:X25519:X25519MLKEM768 (default ssl_prefer_server_ciphers = off)";;
+    example.com:9446) echo "--- port 9446: ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1, ssl_prefer_server_ciphers on";;
+    example.com:9445) echo "--- port 9445: ssl_ecdh_curve prime256v1:X25519:X25519MLKEM768, ssl_prefer_server_ciphers on";;
+  esac
+  for G in "X25519MLKEM768:X25519:prime256v1" "prime256v1:X25519:X25519MLKEM768" "X25519:X25519MLKEM768" "X25519MLKEM768:X25519" "prime256v1:X25519" "X25519:prime256v1"; do
+    O=$(sc -tls1_3 -groups "$G")
+    echo "client -groups $G  ->  $(grp "$O")"
+  done
+done
+echo "(informational: records the negotiated group for each combination)"
+
+echo; echo "=== 11. rollback (P1): server with ssl_ecdh_curve X25519:prime256v1 (port 9443) ==="
+HOSTPORT=example.com:9443
+O=$(sc -tls1_3 -groups X25519MLKEM768:X25519); echo "$O" | grep -E "Negotiated TLS1.3 group|Temp Key|Verify return" | head -3
+check "rollback: hybrid-capable client gets X25519" "Peer Temp Key: X25519, 253 bits" "$O"
+if grep -q "MLKEM" <<<"$O"; then echo "FAIL: hybrid still negotiated after rollback"; FAIL=1; else echo "PASS: no hybrid after rollback"; fi
+O=$(sc -tls1_3); echo "$O" | grep -E "Negotiated TLS1.3 group|Temp Key" | head -2
+check "rollback: default client gets X25519" "Peer Temp Key: X25519, 253 bits" "$O"
+
+echo; echo "=== 12. server without ssl_ecdh_curve (port 8443), hybrid-capable client ==="
+HOSTPORT=example.com:8443
+O=$(sc -tls1_3 -groups X25519MLKEM768:X25519); echo "$O" | grep -E "Negotiated TLS1.3 group|Temp Key" | head -2
+check "removing the directive keeps the hybrid (OpenSSL default list)" "Negotiated TLS1.3 group: X25519MLKEM768" "$O"
+
+echo; echo "=== 13. private key permissions (lab) ==="
+ls -l /etc/nginx/tls/privkey.pem | awk '{print $1, $3, $4, $NF}'
+
 "$NGX/sbin/nginx" -s stop
 echo; echo "=== result: $([ $FAIL = 0 ] && echo ALL PASS || echo FAILURES) ==="
 exit $FAIL

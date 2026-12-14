@@ -31,6 +31,14 @@ done
 gpg --batch --verify "nginx-${NGINX_VERSION}.tar.gz.asc" "nginx-${NGINX_VERSION}.tar.gz"
 sha256sum "nginx-${NGINX_VERSION}.tar.gz"
 
+# --- OpenSSL: also check the PGP signature (.asc) with the key from openssl-library.org ---
+curl -fsSLO "https://github.com/openssl/openssl/releases/download/openssl-${OPENSSL_VERSION}/openssl-${OPENSSL_VERSION}.tar.gz.asc"
+curl -fsSL -o openssl-pubkeys.asc https://openssl-library.org/source/pubkeys.asc
+export GNUPGHOME="$(mktemp -d)"
+gpg --batch --import openssl-pubkeys.asc
+gpg --batch --verify "openssl-${OPENSSL_VERSION}.tar.gz.asc" "openssl-${OPENSSL_VERSION}.tar.gz"
+gpg --batch --with-colons --fingerprint B146647E45A7B33947AB226B2A2C87D161692D40 | awk -F: '/^fpr:/ {print "OpenSSL primary key fingerprint: " $10; exit}'
+
 # --- build OpenSSL (shared libraries, no documentation) ---
 tar --no-same-owner -xzf "openssl-${OPENSSL_VERSION}.tar.gz"
 cd "openssl-${OPENSSL_VERSION}"

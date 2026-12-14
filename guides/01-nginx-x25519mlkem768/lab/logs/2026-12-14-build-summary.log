@@ -1,14 +1,25 @@
+# Surový výstup cizích nástrojů (gpg, curl, openssl); hlášky jako „not certified“ nebo „security patched“ pocházejí od těchto nástrojů, nejsou naším tvrzením.
+# Raw output of third-party tools (gpg, curl, openssl); messages such as "not certified" or "security patched" come from those tools and are not our statements.
+# Jméno a e-mail z uživatelského ID veřejného PGP klíče jsou nahrazeny <signing key, name and e-mail removed>. / The name and e-mail in the user ID of the public PGP key are replaced by <signing key, name and e-mail removed>.
 # Build summary (lab/build.sh), clean Debian 13 rootfs, extracted lines only
 # base image: debian:trixie-slim amd64 manifest sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d
-2026-12-14T15:20:05Z
+2026-12-14T15:33:30Z
 openssl-3.5.10.tar.gz: OK
 gpg: Signature made Wed Dec  9 13:28:09 2026 UTC
 gpg:                using RSA key 43387825DDB1BB97EC36BA5D007C8D7C15D87369
-gpg: Good signature from "Roman Arutyunyan <r.arutyunyan@f5.com>" [unknown]
+gpg: Good signature from "<signing key, name and e-mail removed>" [unknown]
 gpg: WARNING: The key's User ID is not certified with a trusted signature!
 gpg:          There is no indication that the signature belongs to the owner.
 Primary key fingerprint: 4338 7825 DDB1 BB97 EC36  BA5D 007C 8D7C 15D8 7369
 ac9d2bdee6da1f98e12eedf25775048dab2ca2253a4979f54f0402eaaf414039  nginx-1.30.9.tar.gz
+gpg: Signature made Tue Dec  1 14:25:36 2026 UTC
+gpg:                using RSA key C46ED3F2CBEFDA1FDAADA44264ED7B1DCCE71CB2
+gpg: Good signature from "<signing key, name and e-mail removed>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: B146 647E 45A7 B339 47AB  226B 2A2C 87D1 6169 2D40
+     Subkey fingerprint: C46E D3F2 CBEF DA1F DAAD  A442 64ED 7B1D CCE7 1CB2
+OpenSSL primary key fingerprint: B146 647E 45A7 B339 47AB 226B 2A2C 87D1 6169 2D40
 --- build done ---
 OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
 nginx version: nginx/1.30.9
