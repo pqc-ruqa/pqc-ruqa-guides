@@ -1,4 +1,6 @@
-=== lab date: 2026-12-14T15:21:31Z ===
+# Surový výstup cizích nástrojů (gpg, curl, openssl); hlášky jako „not certified“ nebo „security patched“ pocházejí od těchto nástrojů, nejsou naším tvrzením.
+# Raw output of third-party tools (gpg, curl, openssl); messages such as "not certified" or "security patched" come from those tools and are not our statements.
+=== lab date: 2026-12-14T15:34:56Z ===
 === versions ===
 OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
 nginx version: nginx/1.30.9
@@ -44,7 +46,7 @@ Verification: OK
 PASS: P-256 accepted
 
 === 6. client offers only a group the server list does not contain (secp384r1) ===
-C0D0EDCD887F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40
+C07057E4D07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:ssl/record/rec_layer_s3.c:918:SSL alert number 40
 no peer certificate available
 Negotiated TLS1.3 group: <NULL>
 (informational, no PASS/FAIL)
@@ -58,11 +60,11 @@ Certificate chain
  0 s:CN=example.com
    i:O=Example Lab, CN=Example Lab Issuing CA
    a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
-   v:NotBefore: Dec 14 15:21:31 2026 GMT; NotAfter: Jan 13 15:21:31 2027 GMT
+   v:NotBefore: Dec 14 15:34:56 2026 GMT; NotAfter: Jan 13 15:34:56 2027 GMT
  1 s:O=Example Lab, CN=Example Lab Issuing CA
    i:O=Example Lab, CN=Example Lab Root CA
    a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
-   v:NotBefore: Dec 14 15:21:31 2026 GMT; NotAfter: Jan 13 15:21:31 2027 GMT
+   v:NotBefore: Dec 14 15:34:56 2026 GMT; NotAfter: Jan 13 15:34:56 2027 GMT
 Verification: OK
 Verify return code: 0 (ok)
     Verify return code: 0 (ok)
@@ -73,8 +75,8 @@ PASS: server sent leaf + intermediate
 # c1.pem
 subject=CN=example.com
 issuer=O=Example Lab, CN=Example Lab Issuing CA
-notBefore=Dec 14 15:21:31 2026 GMT
-notAfter=Jan 13 15:21:31 2027 GMT
+notBefore=Dec 14 15:34:56 2026 GMT
+notAfter=Jan 13 15:34:56 2027 GMT
 X509v3 Basic Constraints: 
     CA:FALSE
             Public Key Algorithm: id-ecPublicKey
@@ -83,8 +85,8 @@ X509v3 Basic Constraints:
 # c2.pem
 subject=O=Example Lab, CN=Example Lab Issuing CA
 issuer=O=Example Lab, CN=Example Lab Root CA
-notBefore=Dec 14 15:21:31 2026 GMT
-notAfter=Jan 13 15:21:31 2027 GMT
+notBefore=Dec 14 15:34:56 2026 GMT
+notAfter=Jan 13 15:34:56 2027 GMT
 X509v3 Basic Constraints: critical
     CA:TRUE, pathlen:0
             Public Key Algorithm: id-ecPublicKey
@@ -109,5 +111,52 @@ Release-Date: 2025-06-04, security patched: 8.14.1-2+deb13u7
 * SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ecPublicKey
 < HTTP/2 200 
 PASS: curl hybrid
+
+=== 10. order of groups (P2): which side decides the group in TLS 1.3 ===
+--- port 443: ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1 (default ssl_prefer_server_ciphers = off)
+client -groups X25519MLKEM768:X25519:prime256v1  ->  Negotiated TLS1.3 group: X25519MLKEM768
+client -groups prime256v1:X25519:X25519MLKEM768  ->  Peer Temp Key: ECDH, prime256v1, 256 bits
+client -groups X25519:X25519MLKEM768  ->  Peer Temp Key: X25519, 253 bits
+client -groups X25519MLKEM768:X25519  ->  Negotiated TLS1.3 group: X25519MLKEM768
+client -groups prime256v1:X25519  ->  Peer Temp Key: ECDH, prime256v1, 256 bits
+client -groups X25519:prime256v1  ->  Peer Temp Key: X25519, 253 bits
+--- port 9444: ssl_ecdh_curve prime256v1:X25519:X25519MLKEM768 (default ssl_prefer_server_ciphers = off)
+client -groups X25519MLKEM768:X25519:prime256v1  ->  Negotiated TLS1.3 group: X25519MLKEM768
+client -groups prime256v1:X25519:X25519MLKEM768  ->  Peer Temp Key: ECDH, prime256v1, 256 bits
+client -groups X25519:X25519MLKEM768  ->  Peer Temp Key: X25519, 253 bits
+client -groups X25519MLKEM768:X25519  ->  Negotiated TLS1.3 group: X25519MLKEM768
+client -groups prime256v1:X25519  ->  Peer Temp Key: ECDH, prime256v1, 256 bits
+client -groups X25519:prime256v1  ->  Peer Temp Key: X25519, 253 bits
+--- port 9446: ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1, ssl_prefer_server_ciphers on
+client -groups X25519MLKEM768:X25519:prime256v1  ->  Negotiated TLS1.3 group: X25519MLKEM768
+client -groups prime256v1:X25519:X25519MLKEM768  ->  Peer Temp Key: ECDH, prime256v1, 256 bits
+client -groups X25519:X25519MLKEM768  ->  Peer Temp Key: X25519, 253 bits
+client -groups X25519MLKEM768:X25519  ->  Negotiated TLS1.3 group: X25519MLKEM768
+client -groups prime256v1:X25519  ->  Peer Temp Key: ECDH, prime256v1, 256 bits
+client -groups X25519:prime256v1  ->  Peer Temp Key: X25519, 253 bits
+--- port 9445: ssl_ecdh_curve prime256v1:X25519:X25519MLKEM768, ssl_prefer_server_ciphers on
+client -groups X25519MLKEM768:X25519:prime256v1  ->  Negotiated TLS1.3 group: X25519MLKEM768
+client -groups prime256v1:X25519:X25519MLKEM768  ->  Peer Temp Key: ECDH, prime256v1, 256 bits
+client -groups X25519:X25519MLKEM768  ->  Peer Temp Key: X25519, 253 bits
+client -groups X25519MLKEM768:X25519  ->  Negotiated TLS1.3 group: X25519MLKEM768
+client -groups prime256v1:X25519  ->  Peer Temp Key: ECDH, prime256v1, 256 bits
+client -groups X25519:prime256v1  ->  Peer Temp Key: X25519, 253 bits
+(informational: records the negotiated group for each combination)
+
+=== 11. rollback (P1): server with ssl_ecdh_curve X25519:prime256v1 (port 9443) ===
+Peer Temp Key: X25519, 253 bits
+Verify return code: 0 (ok)
+    Verify return code: 0 (ok)
+PASS: rollback: hybrid-capable client gets X25519
+PASS: no hybrid after rollback
+Peer Temp Key: X25519, 253 bits
+PASS: rollback: default client gets X25519
+
+=== 12. server without ssl_ecdh_curve (port 8443), hybrid-capable client ===
+Negotiated TLS1.3 group: X25519MLKEM768
+PASS: removing the directive keeps the hybrid (OpenSSL default list)
+
+=== 13. private key permissions (lab) ===
+-rw------- root root /etc/nginx/tls/privkey.pem
 
 === result: ALL PASS ===

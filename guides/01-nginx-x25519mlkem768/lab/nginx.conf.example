@@ -25,8 +25,8 @@ http {
         ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;
 
         location / {
+            default_type text/plain;
             return 200 "ok\n";
-            add_header Content-Type text/plain;
         }
     }
 
@@ -38,8 +38,66 @@ http {
         ssl_certificate_key /etc/nginx/tls/privkey.pem;
         ssl_protocols TLSv1.2 TLSv1.3;
         location / {
+            default_type text/plain;
             return 200 "ok\n";
-            add_header Content-Type text/plain;
+        }
+    }
+
+    # Lab only: rollback state, classical groups set explicitly.
+    server {
+        listen 9443 ssl;
+        server_name example.com;
+        ssl_certificate     /etc/nginx/tls/fullchain.pem;
+        ssl_certificate_key /etc/nginx/tls/privkey.pem;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_ecdh_curve X25519:prime256v1;
+        location / {
+            default_type text/plain;
+            return 200 "ok\n";
+        }
+    }
+
+    # Lab only: reversed list, to see whether the order of the list matters.
+    server {
+        listen 9444 ssl;
+        server_name example.com;
+        ssl_certificate     /etc/nginx/tls/fullchain.pem;
+        ssl_certificate_key /etc/nginx/tls/privkey.pem;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_ecdh_curve prime256v1:X25519:X25519MLKEM768;
+        location / {
+            default_type text/plain;
+            return 200 "ok\n";
+        }
+    }
+
+    # Lab only: reversed list with ssl_prefer_server_ciphers on.
+    server {
+        listen 9445 ssl;
+        server_name example.com;
+        ssl_certificate     /etc/nginx/tls/fullchain.pem;
+        ssl_certificate_key /etc/nginx/tls/privkey.pem;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_ecdh_curve prime256v1:X25519:X25519MLKEM768;
+        ssl_prefer_server_ciphers on;
+        location / {
+            default_type text/plain;
+            return 200 "ok\n";
+        }
+    }
+
+    # Lab only: normal list with ssl_prefer_server_ciphers on.
+    server {
+        listen 9446 ssl;
+        server_name example.com;
+        ssl_certificate     /etc/nginx/tls/fullchain.pem;
+        ssl_certificate_key /etc/nginx/tls/privkey.pem;
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;
+        ssl_prefer_server_ciphers on;
+        location / {
+            default_type text/plain;
+            return 200 "ok\n";
         }
     }
 }
