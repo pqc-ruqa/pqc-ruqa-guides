@@ -33,7 +33,7 @@ PORT=$(( (RANDOM % 20000) + 30000 ))
 "$OPENSSL" s_server -accept "127.0.0.1:$PORT" -cert leaf.pem -key leaf.key -cert_chain int.pem \
   -tls1_3 -groups X25519MLKEM768:X25519 -www -quiet >/dev/null 2>&1 &
 SRV=$!
-for _ in $(seq 1 50); do (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null && break; sleep 0.1; done
+for _ in $(seq 1 50); do kill -0 "$SRV" 2>/dev/null || { echo "FAIL: s_server exited early"; exit 1; }; (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null && break; sleep 0.1; done
 sc() { "$OPENSSL" s_client -connect "127.0.0.1:$PORT" -servername example.com -verify_hostname example.com -CAfile root.pem "$@" </dev/null 2>&1; }
 show() { grep -E "Protocol|Negotiated TLS1.3 group|Peer Temp Key|Server Temp Key|Peer signature type|Verify return code" <<<"$1" | sed 's/^ *//' | sort -u; }
 

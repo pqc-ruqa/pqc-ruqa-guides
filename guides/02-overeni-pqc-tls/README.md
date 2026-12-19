@@ -1,4 +1,4 @@
-# Návod 2: ověření hybridní výměny klíčů X25519MLKEM768 a řetězce certifikátů
+# Návod 2: ověření hybridní dohody klíče X25519MLKEM768 a řetězce certifikátů
 
 > **Naposledy ověřeno: 19. 12. 2026** · OpenSSL **3.5.10** · podrobnosti: [VERIFIED.md](VERIFIED.md)
 > English version: [README.en.md](README.en.md)
@@ -7,7 +7,7 @@
 
 ## Co návod řeší a co ne
 
-**Řeší:** jak z příkazové řádky pomocí `openssl s_client` zjistit, (1) jakou skupinu pro výměnu klíčů server v TLS 1.3 dohodl, zda hybridní **X25519MLKEM768**, nebo klasickou, a (2) jaké algoritmy klíčů a podpisů mají jednotlivé certifikáty v řetězci (leaf → intermediate CA → root CA).
+**Řeší:** jak z příkazové řádky pomocí `openssl s_client` zjistit, (1) jakou skupinu pro dohodu klíče server v TLS 1.3 dohodl, zda hybridní **X25519MLKEM768**, nebo klasickou, a (2) jaké algoritmy klíčů a podpisů mají jednotlivé certifikáty v řetězci (leaf → intermediate CA → root CA).
 
 **Neřeší:** nastavení serveru (to je v [návodu 1](../01-nginx-x25519mlkem768/README.md)), jiné protokoly než TLS 1.3 přes TCP ani posouzení celé konfigurace serveru.
 
@@ -15,10 +15,10 @@
 
 | Signál | Co říká | Kde ho vidíte |
 |---|---|---|
-| Skupina výměny klíčů | jak se ustavil sdílený klíč relace; hybrid X25519MLKEM768 kombinuje X25519 a ML-KEM-768 | `Negotiated TLS1.3 group`, `Peer Temp Key` / `Server Temp Key` |
+| Skupina dohody klíče | jak se ustavil sdílený klíč relace; hybrid X25519MLKEM768 kombinuje X25519 a ML-KEM-768 | `Negotiated TLS1.3 group`, `Peer Temp Key` / `Server Temp Key` |
 | Certifikáty a podpisy v řetězci | jak server a certifikační autority prokazují identitu; dnes typicky ECDSA P-256 nebo RSA | `Peer signature type`, výpis `openssl x509 -text` každého certifikátu |
 
-Hybridní výměna klíčů se týká jen prvního řádku. Certifikát serveru i certifikáty CA mohou zůstat klasické (např. ECDSA P-256 nebo RSA 2048/3072/4096) a ověření identity serveru pak postkvantové není. Proto je dobré oba signály číst odděleně: „hybrid dohodnut“ neznamená „postkvantový řetězec“.
+Hybridní dohoda klíče se týká jen prvního řádku. Certifikát serveru i certifikáty CA mohou zůstat klasické (např. ECDSA P-256 nebo RSA 2048/3072/4096) a ověření identity serveru pak postkvantové není. Proto je dobré oba signály číst odděleně: „hybrid dohodnut“ neznamená „postkvantový řetězec“.
 
 ## Předpoklady
 
@@ -28,7 +28,7 @@ Hybridní výměna klíčů se týká jen prvního řádku. Certifikát serveru 
 ## 1. Hybridní skupina
 
 ```bash
-openssl s_client -connect example.com:443 -servername example.com \
+openssl s_client -connect example.com:443 -servername example.com -verify_hostname example.com \
   -tls1_3 -groups X25519MLKEM768 </dev/null 2>&1 \
   | grep -E "Protocol|Negotiated TLS1.3 group|Peer Temp Key|Server Temp Key|Peer signature type|Verify return code"
 ```
@@ -64,7 +64,7 @@ for f in cert-*.pem; do
   echo "== $f"
   openssl x509 -in "$f" -noout -subject -issuer
   openssl x509 -in "$f" -noout -text \
-    | grep -m4 -E "Signature Algorithm|Public Key Algorithm|Public-Key:|ASN1 OID|NIST CURVE"
+    | grep -m5 -E "Signature Algorithm|Public Key Algorithm|Public-Key:|ASN1 OID|NIST CURVE"
 done
 ```
 

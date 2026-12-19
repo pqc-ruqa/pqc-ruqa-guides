@@ -28,7 +28,7 @@ The hybrid key exchange affects only the first row. The server certificate and t
 ## 1. Hybrid group
 
 ```bash
-openssl s_client -connect example.com:443 -servername example.com \
+openssl s_client -connect example.com:443 -servername example.com -verify_hostname example.com \
   -tls1_3 -groups X25519MLKEM768 </dev/null 2>&1 \
   | grep -E "Protocol|Negotiated TLS1.3 group|Peer Temp Key|Server Temp Key|Peer signature type|Verify return code"
 ```
@@ -64,7 +64,7 @@ for f in cert-*.pem; do
   echo "== $f"
   openssl x509 -in "$f" -noout -subject -issuer
   openssl x509 -in "$f" -noout -text \
-    | grep -m4 -E "Signature Algorithm|Public Key Algorithm|Public-Key:|ASN1 OID|NIST CURVE"
+    | grep -m5 -E "Signature Algorithm|Public Key Algorithm|Public-Key:|ASN1 OID|NIST CURVE"
 done
 ```
 
