@@ -2,6 +2,7 @@
 
 > **Naposledy ověřeno: 14. 12. 2026** · OpenSSL **3.5.10** · nginx **1.30.9** (stabilní) · Debian 13 (trixie), x86_64 · podrobnosti: [VERIFIED.md](VERIFIED.md)
 > English version: [README.en.md](README.en.md)
+> Operační runbook: [RUNBOOK.md](RUNBOOK.md)
 >
 > **Upozornění.** Tento návod je orientační technický popis postupu, který jsme 14. 12. 2026 vyzkoušeli v laboratoři s OpenSSL 3.5.10, nginx 1.30.9 a Debianem 13 (x86_64). Není to audit ani odborné poradenství. Texty, skripty a příklady se poskytují bez záruky jakéhokoli druhu a jejich použití je na vaše vlastní riziko. Před nasazením na ostrý provoz je vyzkoušejte v testovacím prostředí a zálohujte stávající konfiguraci. Na jiných verzích nebo systémech může být výsledek jiný. Tím není dotčena odpovědnost, kterou podle zákona nelze vyloučit.
 

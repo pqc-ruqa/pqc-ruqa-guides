@@ -10,9 +10,9 @@ Veřejné návody k nastavení hybridní výměny klíčů s ML-KEM v TLS 1.3 (X
 
 | Návod | Naposledy ověřeno | Verze |
 |---|---|---|
-| [01 – nginx s X25519MLKEM768 (CZ)](guides/01-nginx-x25519mlkem768/README.md) · [EN](guides/01-nginx-x25519mlkem768/README.en.md) | 14. 12. 2026 | OpenSSL 3.5.10, nginx 1.30.9 |
-| [02 – ověření X25519MLKEM768 a řetězce certifikátů (CZ)](guides/02-overeni-pqc-tls/README.md) · [EN](guides/02-overeni-pqc-tls/README.en.md) | 19. 12. 2026 | OpenSSL 3.5.10 |
-| [03 – hybridní dohoda klíče v OpenSSH (CZ)](guides/03-openssh-pqc/README.md) · [EN](guides/03-openssh-pqc/README.en.md) | 19. 12. 2026 | OpenSSH 10.0p2, OpenSSL 3.5.10 |
+| [01 – nginx s X25519MLKEM768 (CZ)](guides/01-nginx-x25519mlkem768/README.md) · [EN](guides/01-nginx-x25519mlkem768/README.en.md) · [Runbook CZ](guides/01-nginx-x25519mlkem768/RUNBOOK.md) / [EN](guides/01-nginx-x25519mlkem768/RUNBOOK.en.md) | 14. 12. 2026 | OpenSSL 3.5.10, nginx 1.30.9 |
+| [02 – ověření X25519MLKEM768 a řetězce certifikátů (CZ)](guides/02-overeni-pqc-tls/README.md) · [EN](guides/02-overeni-pqc-tls/README.en.md) · [Runbook CZ](guides/02-overeni-pqc-tls/RUNBOOK.md) / [EN](guides/02-overeni-pqc-tls/RUNBOOK.en.md) | 19. 12. 2026 | OpenSSL 3.5.10 |
+| [03 – hybridní dohoda klíče v OpenSSH (CZ)](guides/03-openssh-pqc/README.md) · [EN](guides/03-openssh-pqc/README.en.md) · [Runbook CZ](guides/03-openssh-pqc/RUNBOOK.md) / [EN](guides/03-openssh-pqc/RUNBOOK.en.md) | 19. 12. 2026 | OpenSSH 10.0p2, OpenSSL 3.5.10 |
 
 ## Co repozitář je a není
 
@@ -45,9 +45,9 @@ Public guides for configuring hybrid ML-KEM key exchange in TLS 1.3 (X25519MLKEM
 
 | Guide | Last verified | Versions |
 |---|---|---|
-| [01 – nginx with X25519MLKEM768 (EN)](guides/01-nginx-x25519mlkem768/README.en.md) · [CZ](guides/01-nginx-x25519mlkem768/README.md) | 14 Dec 2026 | OpenSSL 3.5.10, nginx 1.30.9 |
-| [02 – checking X25519MLKEM768 and the certificate chain (EN)](guides/02-overeni-pqc-tls/README.en.md) · [CZ](guides/02-overeni-pqc-tls/README.md) | 19 Dec 2026 | OpenSSL 3.5.10 |
-| [03 – hybrid key exchange in OpenSSH (EN)](guides/03-openssh-pqc/README.en.md) · [CZ](guides/03-openssh-pqc/README.md) | 19 Dec 2026 | OpenSSH 10.0p2, OpenSSL 3.5.10 |
+| [01 – nginx with X25519MLKEM768 (EN)](guides/01-nginx-x25519mlkem768/README.en.md) · [CZ](guides/01-nginx-x25519mlkem768/README.md) · [Runbook EN](guides/01-nginx-x25519mlkem768/RUNBOOK.en.md) / [CZ](guides/01-nginx-x25519mlkem768/RUNBOOK.md) | 14 Dec 2026 | OpenSSL 3.5.10, nginx 1.30.9 |
+| [02 – checking X25519MLKEM768 and the certificate chain (EN)](guides/02-overeni-pqc-tls/README.en.md) · [CZ](guides/02-overeni-pqc-tls/README.md) · [Runbook EN](guides/02-overeni-pqc-tls/RUNBOOK.en.md) / [CZ](guides/02-overeni-pqc-tls/RUNBOOK.md) | 19 Dec 2026 | OpenSSL 3.5.10 |
+| [03 – hybrid key exchange in OpenSSH (EN)](guides/03-openssh-pqc/README.en.md) · [CZ](guides/03-openssh-pqc/README.md) · [Runbook EN](guides/03-openssh-pqc/RUNBOOK.en.md) / [CZ](guides/03-openssh-pqc/RUNBOOK.md) | 19 Dec 2026 | OpenSSH 10.0p2, OpenSSL 3.5.10 |
 
 ### What this repository is and is not
 
