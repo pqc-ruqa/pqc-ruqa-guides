@@ -2,15 +2,17 @@
 
 **Česky** · [English below](#english)
 
-Veřejné návody k nastavení hybridní výměny klíčů s ML-KEM (X25519MLKEM768) v TLS 1.3 s OpenSSL a nginx. Každý návod uvádí přesné verze, datum posledního ověření a to, co se ověřovat nepodařilo.
+Veřejné návody k nastavení hybridní výměny klíčů s ML-KEM v TLS 1.3 (X25519MLKEM768, OpenSSL a nginx) a v OpenSSH (mlkem768x25519-sha256). Každý návod uvádí přesné verze, datum posledního ověření a to, co se ověřovat nepodařilo.
 
-> **Upozornění.** Tento repozitář obsahuje orientační technické popisy postupů, které jsme 14. 12. 2026 vyzkoušeli v laboratoři s OpenSSL 3.5.10, nginx 1.30.9 a Debianem 13 (x86_64). Není to audit ani odborné poradenství. Texty, skripty a příklady se poskytují bez záruky jakéhokoli druhu a jejich použití je na vaše vlastní riziko. Před nasazením na ostrý provoz je vyzkoušejte v testovacím prostředí a zálohujte stávající konfiguraci. Na jiných verzích nebo systémech může být výsledek jiný. Tím není dotčena odpovědnost, kterou podle zákona nelze vyloučit.
+> **Upozornění.** Tento repozitář obsahuje orientační technické popisy postupů, které jsme 14. 12. a 19. 12. 2026 vyzkoušeli v laboratoři s OpenSSL 3.5.10, nginx 1.30.9, OpenSSH 10.0p2 a Debianem 13 (x86_64). Není to audit ani odborné poradenství. Texty, skripty a příklady se poskytují bez záruky jakéhokoli druhu a jejich použití je na vaše vlastní riziko. Před nasazením na ostrý provoz je vyzkoušejte v testovacím prostředí a zálohujte stávající konfiguraci. Na jiných verzích nebo systémech může být výsledek jiný. Tím není dotčena odpovědnost, kterou podle zákona nelze vyloučit.
 
 ## Návody
 
 | Návod | Naposledy ověřeno | Verze |
 |---|---|---|
 | [01 – nginx s X25519MLKEM768 (CZ)](guides/01-nginx-x25519mlkem768/README.md) · [EN](guides/01-nginx-x25519mlkem768/README.en.md) | 14. 12. 2026 | OpenSSL 3.5.10, nginx 1.30.9 |
+| [02 – ověření X25519MLKEM768 a řetězce certifikátů (CZ)](guides/02-overeni-pqc-tls/README.md) · [EN](guides/02-overeni-pqc-tls/README.en.md) | 19. 12. 2026 | OpenSSL 3.5.10 |
+| [03 – hybridní dohoda klíče v OpenSSH (CZ)](guides/03-openssh-pqc/README.md) · [EN](guides/03-openssh-pqc/README.en.md) | 19. 12. 2026 | OpenSSH 10.0p2, OpenSSL 3.5.10 |
 
 ## Co repozitář je a není
 
@@ -35,15 +37,17 @@ Repozitář vede provozovatel služby pqc-ruqa (https://pqc.metelescu.cz). Konta
 
 ## English
 
-Public guides for configuring hybrid ML-KEM key exchange (X25519MLKEM768) in TLS 1.3 with OpenSSL and nginx. Each guide lists exact versions, the date of the last verification and what could not be verified.
+Public guides for configuring hybrid ML-KEM key exchange in TLS 1.3 (X25519MLKEM768, OpenSSL and nginx) and in OpenSSH (mlkem768x25519-sha256). Each guide lists exact versions, the date of the last verification and what could not be verified.
 
-> **Notice.** This repository contains orientational technical descriptions of procedures we tried in a lab on 14 December 2026 with OpenSSL 3.5.10, nginx 1.30.9 and Debian 13 (x86_64). It is not an audit or professional advice. Texts, scripts and examples are provided without warranty of any kind and you use them at your own risk. Try them in a test environment first and back up your current configuration. Other versions or systems may behave differently. This does not limit any liability that cannot be excluded by law.
+> **Notice.** This repository contains orientational technical descriptions of procedures we tried in a lab on 14 and 19 December 2026 with OpenSSL 3.5.10, nginx 1.30.9, OpenSSH 10.0p2 and Debian 13 (x86_64). It is not an audit or professional advice. Texts, scripts and examples are provided without warranty of any kind and you use them at your own risk. Try them in a test environment first and back up your current configuration. Other versions or systems may behave differently. This does not limit any liability that cannot be excluded by law.
 
 ### Guides
 
 | Guide | Last verified | Versions |
 |---|---|---|
 | [01 – nginx with X25519MLKEM768 (EN)](guides/01-nginx-x25519mlkem768/README.en.md) · [CZ](guides/01-nginx-x25519mlkem768/README.md) | 14 Dec 2026 | OpenSSL 3.5.10, nginx 1.30.9 |
+| [02 – checking X25519MLKEM768 and the certificate chain (EN)](guides/02-overeni-pqc-tls/README.en.md) · [CZ](guides/02-overeni-pqc-tls/README.md) | 19 Dec 2026 | OpenSSL 3.5.10 |
+| [03 – hybrid key exchange in OpenSSH (EN)](guides/03-openssh-pqc/README.en.md) · [CZ](guides/03-openssh-pqc/README.md) | 19 Dec 2026 | OpenSSH 10.0p2, OpenSSL 3.5.10 |
 
 ### What this repository is and is not
 
