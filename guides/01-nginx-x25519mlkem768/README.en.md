@@ -2,6 +2,7 @@
 
 > **Last verified: 14 December 2026** · OpenSSL **3.5.10** · nginx **1.30.9** (stable) · Debian 13 (trixie), x86_64 · details: [VERIFIED.md](VERIFIED.md)
 > Česká verze: [README.md](README.md)
+> Operational runbook: [RUNBOOK.en.md](RUNBOOK.en.md)
 >
 > **Notice.** This guide is an orientational technical description of a procedure we tried in a lab on 14 December 2026 with OpenSSL 3.5.10, nginx 1.30.9 and Debian 13 (x86_64). It is not an audit or professional advice. Texts, scripts and examples are provided without warranty of any kind and you use them at your own risk. Try them in a test environment first and back up your current configuration. Other versions or systems may behave differently. This does not limit any liability that cannot be excluded by law.
 

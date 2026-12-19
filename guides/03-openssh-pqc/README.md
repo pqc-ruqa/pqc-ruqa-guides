@@ -2,6 +2,7 @@
 
 > **Naposledy ověřeno: 19. 12. 2026** · OpenSSH **10.0p2** (Debian 13) · podrobnosti: [VERIFIED.md](VERIFIED.md)
 > English version: [README.en.md](README.en.md)
+> Operační runbook: [RUNBOOK.md](RUNBOOK.md)
 >
 > **Upozornění.** Tento návod je orientační technický popis postupu, který jsme 19. 12. 2026 vyzkoušeli v laboratoři s OpenSSH 10.0p2. Není to audit ani odborné poradenství. Texty, skripty a příklady se poskytují bez záruky jakéhokoli druhu a jejich použití je na vaše vlastní riziko. Příkazy spouštějte jen proti serverům, které sami provozujete nebo k tomu máte svolení. Na jiných verzích nebo systémech může být výsledek jiný. Tím není dotčena odpovědnost, kterou podle zákona nelze vyloučit.
 

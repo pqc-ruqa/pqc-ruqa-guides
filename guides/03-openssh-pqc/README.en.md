@@ -2,6 +2,7 @@
 
 > **Last verified: 19 Dec 2026** · OpenSSH **10.0p2** (Debian 13) · details: [VERIFIED.md](VERIFIED.md)
 > Česká verze: [README.md](README.md)
+> Operational runbook: [RUNBOOK.en.md](RUNBOOK.en.md)
 >
 > **Notice.** This guide is an informational technical description of a procedure we tried in a lab on 19 Dec 2026 with OpenSSH 10.0p2. It is not an audit or professional advice. Texts, scripts and examples are provided without warranty of any kind and you use them at your own risk. Run the commands only against servers you operate yourself or are permitted to test. Results may differ on other versions or systems. This does not limit any liability that cannot be excluded by law.
 
