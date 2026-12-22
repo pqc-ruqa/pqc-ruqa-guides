@@ -2,9 +2,9 @@
 
 **Česky** · [English below](#english)
 
-Veřejné návody k nastavení hybridní výměny klíčů s ML-KEM v TLS 1.3 (X25519MLKEM768, OpenSSL a nginx) a v OpenSSH (mlkem768x25519-sha256). Každý návod uvádí přesné verze, datum posledního ověření a to, co se ověřovat nepodařilo.
+Veřejné návody k nastavení hybridní dohody klíče s ML-KEM v TLS 1.3 (X25519MLKEM768, OpenSSL, nginx a HAProxy) a v OpenSSH (mlkem768x25519-sha256). Každý návod uvádí přesné verze, datum posledního ověření a to, co se ověřovat nepodařilo.
 
-> **Upozornění.** Tento repozitář obsahuje orientační technické popisy postupů, které jsme 14. 12. a 19. 12. 2026 vyzkoušeli v laboratoři s OpenSSL 3.5.10, nginx 1.30.9, OpenSSH 10.0p2 a Debianem 13 (x86_64). Není to audit ani odborné poradenství. Texty, skripty a příklady se poskytují bez záruky jakéhokoli druhu a jejich použití je na vaše vlastní riziko. Před nasazením na ostrý provoz je vyzkoušejte v testovacím prostředí a zálohujte stávající konfiguraci. Na jiných verzích nebo systémech může být výsledek jiný. Tím není dotčena odpovědnost, kterou podle zákona nelze vyloučit.
+> **Upozornění.** Tento repozitář obsahuje orientační technické popisy postupů, které jsme 14. 12., 19. 12. a 22. 12. 2026 vyzkoušeli v laboratoři s OpenSSL 3.5.10, nginx 1.30.9, HAProxy 3.0.11, OpenSSH 10.0p2 a Debianem 13 (x86_64). Není to audit ani odborné poradenství. Texty, skripty a příklady se poskytují bez záruky jakéhokoli druhu a jejich použití je na vaše vlastní riziko. Před nasazením na ostrý provoz je vyzkoušejte v testovacím prostředí a zálohujte stávající konfiguraci. Na jiných verzích nebo systémech může být výsledek jiný. Tím není dotčena odpovědnost, kterou podle zákona nelze vyloučit.
 
 ## Návody
 
@@ -13,6 +13,7 @@ Veřejné návody k nastavení hybridní výměny klíčů s ML-KEM v TLS 1.3 (X
 | [01 – nginx s X25519MLKEM768 (CZ)](guides/01-nginx-x25519mlkem768/README.md) · [EN](guides/01-nginx-x25519mlkem768/README.en.md) · [Runbook CZ](guides/01-nginx-x25519mlkem768/RUNBOOK.md) / [EN](guides/01-nginx-x25519mlkem768/RUNBOOK.en.md) | 14. 12. 2026 | OpenSSL 3.5.10, nginx 1.30.9 |
 | [02 – ověření X25519MLKEM768 a řetězce certifikátů (CZ)](guides/02-overeni-pqc-tls/README.md) · [EN](guides/02-overeni-pqc-tls/README.en.md) · [Runbook CZ](guides/02-overeni-pqc-tls/RUNBOOK.md) / [EN](guides/02-overeni-pqc-tls/RUNBOOK.en.md) | 19. 12. 2026 | OpenSSL 3.5.10 |
 | [03 – hybridní dohoda klíče v OpenSSH (CZ)](guides/03-openssh-pqc/README.md) · [EN](guides/03-openssh-pqc/README.en.md) · [Runbook CZ](guides/03-openssh-pqc/RUNBOOK.md) / [EN](guides/03-openssh-pqc/RUNBOOK.en.md) | 19. 12. 2026 | OpenSSH 10.0p2, OpenSSL 3.5.10 |
+| [04 – HAProxy s X25519MLKEM768 (CZ)](guides/04-haproxy-x25519mlkem768/README.md) · [EN](guides/04-haproxy-x25519mlkem768/README.en.md) · [Runbook CZ](guides/04-haproxy-x25519mlkem768/RUNBOOK.md) / [EN](guides/04-haproxy-x25519mlkem768/RUNBOOK.en.md) | 22. 12. 2026 | OpenSSL 3.5.10, HAProxy 3.0.11 |
 
 ## Co repozitář je a není
 
@@ -29,7 +30,7 @@ Chybu v návodu nahlaste jako issue (bez citlivých údajů; issue je veřejné)
 
 Autor / uvedení autorství: RUQA (https://pqc.metelescu.cz).
 
-Licence podle souborů: `*.sh`, `*.conf.example` a **úryvky kódu a příkazů v blocích kódu uvnitř návodů** jsou pod [MIT](LICENSE-CODE) (kopírujte bez uvádění autora, zachovejte jen oznámení o licenci, pokud přebíráte celý soubor). Ostatní texty (`*.md`, tedy i `VERIFIED.md` a `SECURITY.md`) jsou pod [CC BY 4.0](LICENSE). Soubory v `lab/logs/` jsou surové výstupy cizích nástrojů a autorství si neosobujeme. Znění licence CC BY 4.0 je převzato beze změn od Creative Commons.
+Licence podle souborů: `*.sh`, `*.conf.example`, `*.cfg.example` a **úryvky kódu a příkazů v blocích kódu uvnitř návodů** jsou pod [MIT](LICENSE-CODE) (kopírujte bez uvádění autora, zachovejte jen oznámení o licenci, pokud přebíráte celý soubor). Ostatní texty (`*.md`, tedy i `VERIFIED.md` a `SECURITY.md`) jsou pod [CC BY 4.0](LICENSE). Soubory v `lab/logs/` jsou surové výstupy cizích nástrojů a autorství si neosobujeme. Znění licence CC BY 4.0 je převzato beze změn od Creative Commons.
 
 Repozitář vede provozovatel služby pqc-ruqa (https://pqc.metelescu.cz). Kontakt a identifikační údaje provozovatele: https://pqc.metelescu.cz/kontakt
 
@@ -37,9 +38,9 @@ Repozitář vede provozovatel služby pqc-ruqa (https://pqc.metelescu.cz). Konta
 
 ## English
 
-Public guides for configuring hybrid ML-KEM key exchange in TLS 1.3 (X25519MLKEM768, OpenSSL and nginx) and in OpenSSH (mlkem768x25519-sha256). Each guide lists exact versions, the date of the last verification and what could not be verified.
+Public guides for configuring hybrid ML-KEM key exchange in TLS 1.3 (X25519MLKEM768, OpenSSL, nginx and HAProxy) and in OpenSSH (mlkem768x25519-sha256). Each guide lists exact versions, the date of the last verification and what could not be verified.
 
-> **Notice.** This repository contains orientational technical descriptions of procedures we tried in a lab on 14 and 19 December 2026 with OpenSSL 3.5.10, nginx 1.30.9, OpenSSH 10.0p2 and Debian 13 (x86_64). It is not an audit or professional advice. Texts, scripts and examples are provided without warranty of any kind and you use them at your own risk. Try them in a test environment first and back up your current configuration. Other versions or systems may behave differently. This does not limit any liability that cannot be excluded by law.
+> **Notice.** This repository contains orientational technical descriptions of procedures we tried in a lab on 14, 19 and 22 December 2026 with OpenSSL 3.5.10, nginx 1.30.9, HAProxy 3.0.11, OpenSSH 10.0p2 and Debian 13 (x86_64). It is not an audit or professional advice. Texts, scripts and examples are provided without warranty of any kind and you use them at your own risk. Try them in a test environment first and back up your current configuration. Other versions or systems may behave differently. This does not limit any liability that cannot be excluded by law.
 
 ### Guides
 
@@ -48,6 +49,7 @@ Public guides for configuring hybrid ML-KEM key exchange in TLS 1.3 (X25519MLKEM
 | [01 – nginx with X25519MLKEM768 (EN)](guides/01-nginx-x25519mlkem768/README.en.md) · [CZ](guides/01-nginx-x25519mlkem768/README.md) · [Runbook EN](guides/01-nginx-x25519mlkem768/RUNBOOK.en.md) / [CZ](guides/01-nginx-x25519mlkem768/RUNBOOK.md) | 14 Dec 2026 | OpenSSL 3.5.10, nginx 1.30.9 |
 | [02 – checking X25519MLKEM768 and the certificate chain (EN)](guides/02-overeni-pqc-tls/README.en.md) · [CZ](guides/02-overeni-pqc-tls/README.md) · [Runbook EN](guides/02-overeni-pqc-tls/RUNBOOK.en.md) / [CZ](guides/02-overeni-pqc-tls/RUNBOOK.md) | 19 Dec 2026 | OpenSSL 3.5.10 |
 | [03 – hybrid key exchange in OpenSSH (EN)](guides/03-openssh-pqc/README.en.md) · [CZ](guides/03-openssh-pqc/README.md) · [Runbook EN](guides/03-openssh-pqc/RUNBOOK.en.md) / [CZ](guides/03-openssh-pqc/RUNBOOK.md) | 19 Dec 2026 | OpenSSH 10.0p2, OpenSSL 3.5.10 |
+| [04 – HAProxy with X25519MLKEM768 (EN)](guides/04-haproxy-x25519mlkem768/README.en.md) · [CZ](guides/04-haproxy-x25519mlkem768/README.md) · [Runbook EN](guides/04-haproxy-x25519mlkem768/RUNBOOK.en.md) / [CZ](guides/04-haproxy-x25519mlkem768/RUNBOOK.md) | 22 Dec 2026 | OpenSSL 3.5.10, HAProxy 3.0.11 |
 
 ### What this repository is and is not
 
@@ -64,6 +66,6 @@ Report an error in a guide as an issue (without sensitive data; an issue is publ
 
 Attribution: RUQA (https://pqc.metelescu.cz).
 
-Licence by file: `*.sh`, `*.conf.example` and **code and command snippets in code blocks inside the guides** are under [MIT](LICENSE-CODE) (copy freely; keep the licence notice only if you take a whole file). All other texts (`*.md`, including `VERIFIED.md` and `SECURITY.md`) are under [CC BY 4.0](LICENSE). Files in `lab/logs/` are raw output of third-party tools and we do not claim authorship. The CC BY 4.0 licence text is unchanged, as published by Creative Commons.
+Licence by file: `*.sh`, `*.conf.example`, `*.cfg.example` and **code and command snippets in code blocks inside the guides** are under [MIT](LICENSE-CODE) (copy freely; keep the licence notice only if you take a whole file). All other texts (`*.md`, including `VERIFIED.md` and `SECURITY.md`) are under [CC BY 4.0](LICENSE). Files in `lab/logs/` are raw output of third-party tools and we do not claim authorship. The CC BY 4.0 licence text is unchanged, as published by Creative Commons.
 
 This repository is maintained by the operator of the pqc-ruqa service (https://pqc.metelescu.cz). Contact and identification details of the operator: https://pqc.metelescu.cz/kontakt

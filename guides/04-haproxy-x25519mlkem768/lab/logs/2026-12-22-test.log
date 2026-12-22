@@ -1,0 +1,128 @@
+=== 0. versions ===
+HAProxy version 3.0.11-1+deb13u5 2026/11/18 - https://haproxy.org/
+Status: long-term supported branch - will stop receiving fixes around Q2 2029.
+Built with OpenSSL version : OpenSSL 3.5.7 9 Jun 2026
+Running on OpenSSL version : OpenSSL 3.5.10 1 Dec 2026
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+curl 8.14.1 (x86_64-pc-linux-gnu) libcurl/8.14.1 OpenSSL/3.5.10 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.64.0 nghttp3/1.8.0 librtmp/2.3 OpenLDAP/2.6.10
+
+=== 1. throw-away lab certificates (ECDSA P-256) ===
+/tmp/tmp.oFdwlf3z2z/certs/server.pem: OK
+Chain:
+depth=0: CN=example.com (untrusted)
+depth=1: O=Example Lab, CN=Example Lab Issuing CA (untrusted)
+depth=2: O=Example Lab, CN=Example Lab Root CA
+example.com.pem mode: 600
+PASS: PEM bundle mode is 600
+
+=== 2. config validation (haproxy -c -V) ===
+Configuration file is valid
+PASS: haproxy -c -V accepts X25519MLKEM768 config
+
+=== 3. TLS 1.3 hybrid client (-groups X25519MLKEM768) ===
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+HTTP/1.1 200 OK
+PASS: hybrid group negotiated
+PASS: TLS 1.3 protocol
+PASS: classical ECDSA P-256 server signature
+PASS: certificate chain verified
+PASS: HTTP 200 over hybrid TLS 1.3
+
+=== 4. TLS 1.3 default OpenSSL 3.5.10 client (no -groups) ===
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+HTTP/1.1 200 OK
+PASS: default client negotiates X25519MLKEM768
+
+=== 5. classical fallback client (-groups X25519) ===
+Peer signature type: ecdsa_secp256r1_sha256
+Peer Temp Key: X25519, 253 bits
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+HTTP/1.1 200 OK
+PASS: fallback to X25519
+PASS: no MLKEM on X25519 fallback
+PASS: HTTP 200 on X25519 fallback
+
+=== 6. classical fallback client (-groups prime256v1) ===
+Peer signature type: ecdsa_secp256r1_sha256
+Peer Temp Key: ECDH, prime256v1, 256 bits
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+HTTP/1.1 200 OK
+PASS: fallback to prime256v1
+PASS: no MLKEM on prime256v1 fallback
+PASS: HTTP 200 on prime256v1 fallback
+
+=== 7. TLS 1.2 client (no hybrid group) ===
+Peer signature type: ecdsa_secp256r1_sha256
+Peer Temp Key: X25519, 253 bits
+New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384
+Protocol: TLSv1.2
+HTTP/1.1 200 OK
+PASS: TLS 1.2 connects
+PASS: TLS 1.2 has no MLKEM
+
+=== 8. negative test: TLS 1.1 rejected by server (ssl-min-ver TLSv1.2) ===
+40A72C9D4F7F0000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c:918:SSL alert number 70
+New, (NONE), Cipher is (NONE)
+PASS: server rejects TLS 1.1 with alert
+PASS: TLS 1.1 does not return HTTP 200
+
+=== 9. negative test: unsupported group secp384r1 rejected ===
+40D74DC7A07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40
+New, (NONE), Cipher is (NONE)
+PASS: server rejects secp384r1 with handshake failure
+PASS: secp384r1 does not return HTTP 200
+
+=== 10. negative test: incomplete PEM bundle (missing intermediate CA) ===
+verify error:num=20:unable to get local issuer certificate
+verify error:num=21:unable to verify the first certificate
+Verify return code: 21 (unable to verify the first certificate)
+PASS: missing intermediate causes verify error 20
+
+=== 11. curl 8.14.1 client (--http2 --curves X25519MLKEM768) ===
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / id-ecPublicKey
+< HTTP/2 200 
+ok
+PASS: curl negotiates X25519MLKEM768
+PASS: curl gets HTTP/2 200
+
+=== 12. server without ssl-default-bind-curves (OpenSSL 3.5 default list) ===
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: X25519MLKEM768
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+HTTP/1.1 200 OK
+PASS: omitting curves keeps X25519MLKEM768 via OpenSSL 3.5 default
+
+=== 13. live reload rollback (ssl-default-bind-curves X25519:prime256v1 + SIGUSR2) ===
+Configuration file is valid
+PASS: haproxy -c -V accepts rollback config
+Peer signature type: ecdsa_secp256r1_sha256
+Peer Temp Key: X25519, 253 bits
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+HTTP/1.1 200 OK
+PASS: after live reload rollback, hybrid client gets X25519
+PASS: after live reload rollback, no MLKEM negotiated
+Peer signature type: ecdsa_secp256r1_sha256
+Peer Temp Key: X25519, 253 bits
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Verify return code: 0 (ok)
+HTTP/1.1 200 OK
+PASS: after live reload rollback, default client gets X25519
+
+=== result: 28 PASS, 0 FAIL — ALL PASS ===
